@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Next Play League</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green: #1D9E75;
+    --green-dark: #0F6E56;
+    --green-light: #E1F5EE;
+    --green-mid: #5DCAA5;
+    --amber: #EF9F27;
+    --text: #2C2C2A;
+    --muted: #888780;
+    --bg: #f8f9f4;
+    --white: #fff;
+    --radius: 12px;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 2.5rem; background: var(--white);
+    border-bottom: 1px solid #e8ede8; position: sticky; top: 0; z-index: 100;
+  }
+  .logo { font-family: 'Black Han Sans', sans-serif; font-size: 1.4rem; color: var(--green-dark); letter-spacing: 0.02em; }
+  .logo span { color: var(--amber); }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a { text-decoration: none; font-size: 0.9rem; font-weight: 500; color: var(--muted); transition: color 0.2s; }
+  nav ul a:hover { color: var(--green-dark); }
+  .nav-cta { background: var(--green); color: var(--white) !important; padding: 0.5rem 1.2rem; border-radius: 50px; transition: background 0.2s !important; }
+  .nav-cta:hover { background: var(--green-dark) !important; color: var(--white) !important; }
+
+  .hero {
+    min-height: 92vh; display: flex; align-items: center;
+    background: linear-gradient(135deg, #0F6E56 0%, #1D9E75 50%, #5DCAA5 100%);
+    padding: 4rem 2.5rem; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 80px solid rgba(255,255,255,0.06);
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -120px; left: 30%;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 60px solid rgba(255,255,255,0.05);
+  }
+  .hero-inner { max-width: 680px; position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-block; background: rgba(255,255,255,0.15); color: var(--white);
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.4rem 1rem; border-radius: 50px; margin-bottom: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  .hero h1 {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    color: var(--white); line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 span { color: var(--amber); }
+  .hero p { font-size: 1.15rem; color: rgba(255,255,255,0.85); line-height: 1.7; max-width: 500px; margin-bottom: 2.5rem; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--white); color: var(--green-dark);
+    padding: 0.85rem 2rem; border-radius: 50px;
+    font-weight: 600; font-size: 1rem; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+  .btn-outline {
+    border: 2px solid rgba(255,255,255,0.6); color: var(--white);
+    padding: 0.85rem 2rem; border-radius: 50px;
+    font-weight: 500; font-size: 1rem; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); }
+  .hero-stats { display: flex; gap: 2.5rem; margin-top: 3.5rem; }
+  .hero-stat { color: var(--white); }
+  .hero-stat strong { font-family: 'Black Han Sans', sans-serif; font-size: 2rem; display: block; }
+  .hero-stat span { font-size: 0.85rem; opacity: 0.75; }
+
+  section { padding: 5rem 2.5rem; }
+  .section-label {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--green); margin-bottom: 0.75rem;
+  }
+  h2 {
+    font-family: 'Black Han Sans', sans-serif; font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--text); line-height: 1.1; margin-bottom: 1rem;
+  }
+  .section-sub { font-size: 1.05rem; color: var(--muted); line-height: 1.7; max-width: 520px; }
+  .centered { text-align: center; }
+  .centered .section-sub { margin: 0 auto; }
+
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .info-card {
+    background: var(--white); border-radius: var(--radius);
+    border: 1px solid #e8ede8; padding: 1.75rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .info-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(15,110,86,0.1); }
+  .info-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--green-light); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem; font-size: 1.4rem;
+  }
+  .info-card h3 { font-family: 'Black Han Sans', sans-serif; font-size: 1.15rem; margin-bottom: 0.5rem; }
+  .info-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+  .schedule-section { background: var(--white); }
+  .schedule-table { width: 100%; border-collapse: collapse; margin-top: 2.5rem; }
+  .schedule-table th {
+    text-align: left; padding: 0.75rem 1rem; font-size: 0.8rem;
+    font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted); border-bottom: 2px solid #e8ede8;
+  }
+  .schedule-table td { padding: 1rem; font-size: 0.95rem; border-bottom: 1px solid #f0f4f0; }
+  .schedule-table tr:last-child td { border-bottom: none; }
+  .badge { display: inline-block; padding: 0.3rem 0.75rem; border-radius: 50px; font-size: 0.75rem; font-weight: 600; }
+  .badge-green { background: var(--green-light); color: var(--green-dark); }
+  .badge-amber { background: #FAEEDA; color: #854F0B; }
+  .badge-gray { background: #F1EFE8; color: #5F5E5A; }
+
+  .standings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+  .standings-card { background: var(--white); border-radius: var(--radius); border: 1px solid #e8ede8; overflow: hidden; }
+  .standings-card h3 { padding: 1rem 1.25rem; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid #e8ede8; }
+  .team-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1.25rem; border-bottom: 1px solid #f4f7f4; }
+  .team-row:last-child { border-bottom: none; }
+  .team-rank { font-family: 'Black Han Sans', sans-serif; font-size: 1rem; color: var(--muted); min-width: 24px; }
+  .team-rank.gold { color: var(--amber); }
+  .team-name { flex: 1; font-weight: 500; font-size: 0.95rem; }
+  .team-pts { font-family: 'Black Han Sans', sans-serif; font-size: 1rem; color: var(--green-dark); }
+
+  .about-section { background: #0F6E56; color: var(--white); }
+  .about-section .section-label { color: var(--green-mid); }
+  .about-section h2 { color: var(--white); }
+  .about-section .section-sub { color: rgba(255,255,255,0.75); max-width: 100%; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-values { margin-top: 2rem; display: flex; flex-direction: column; gap: 1.25rem; }
+  .value-item { display: flex; gap: 1rem; }
+  .value-dot { width: 8px; height: 8px; background: var(--amber); border-radius: 50%; margin-top: 0.45rem; flex-shrink: 0; }
+  .value-item p { font-size: 0.95rem; color: rgba(255,255,255,0.8); line-height: 1.6; }
+  .about-card {
+    background: rgba(255,255,255,0.08); border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.15); padding: 2rem;
+  }
+  .about-card h3 { font-family: 'Black Han Sans', sans-serif; font-size: 1.5rem; color: var(--white); margin-bottom: 1.5rem; }
+  .contact-item { margin-bottom: 1.25rem; }
+  .contact-label { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.5); margin-bottom: 0.25rem; }
+  .contact-value { font-size: 1rem; color: var(--white); }
+
+  .signup-section { text-align: center; }
+  .signup-form { max-width: 480px; margin: 3rem auto 0; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .form-row input {
+    padding: 0.85rem 1.25rem; border-radius: 12px;
+    border: 1.5px solid #d4ddd4; font-size: 0.95rem; font-family: inherit;
+    outline: none; transition: border-color 0.2s; width: 100%;
+  }
+  .form-row input:focus { border-color: var(--green); }
+  .form-full input {
+    width: 100%; padding: 0.85rem 1.25rem; border-radius: 12px;
+    border: 1.5px solid #d4ddd4; font-size: 0.95rem; font-family: inherit;
+    outline: none; transition: border-color 0.2s; margin-top: 0.75rem;
+  }
+  .form-full input:focus { border-color: var(--green); }
+  .btn-signup-full {
+    width: 100%; background: var(--green); color: var(--white);
+    padding: 1rem; border-radius: 50px; border: none;
+    font-size: 1rem; font-weight: 600; font-family: inherit;
+    cursor: pointer; margin-top: 1.25rem; transition: background 0.2s;
+  }
+  .btn-signup-full:hover { background: var(--green-dark); }
+  .form-note { font-size: 0.82rem; color: var(--muted); margin-top: 1rem; }
+
+  footer {
+    background: var(--text); color: rgba(255,255,255,0.6);
+    padding: 2rem 2.5rem; text-align: center; font-size: 0.85rem;
+  }
+  footer strong { color: rgba(255,255,255,0.9); font-family: 'Black Han Sans', sans-serif; font-size: 1rem; }
+
+  @media (max-width: 600px) {
+    nav ul { display: none; }
+    .hero-stats { gap: 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">NEXT<span>PLAY</span> LEAGUE</div>
+  <ul>
+    <li><a href="#info">About</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#standings">Standings</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#signup" class="nav-cta">Join Now</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">⚽ Now Accepting Sign-Ups</div>
+    <h1>THE FIELD<br>IS <span>YOURS.</span></h1>
+    <p>Next Play League is a community soccer league built for players of all levels. Compete, connect, and grow the beautiful game.</p>
+    <div class="hero-btns">
+      <a href="#signup" class="btn-primary">Register Your Team</a>
+      <a href="#info" class="btn-outline">Learn More</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>6v6</strong><span>Format</span></div>
+      <div class="hero-stat"><strong>10+</strong><span>Teams expected</span></div>
+      <div class="hero-stat"><strong>Fall '26</strong><span>Season start</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="info">
+  <div class="section-label">League Info</div>
+  <h2>Everything you need<br>to know</h2>
+  <p class="section-sub">We're building a welcoming, competitive environment where every player — beginner or veteran — has a place.</p>
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-icon">🏟️</div>
+      <h3>Format</h3>
+      <p>6v6 matches on turf fields. Season includes 8 regular season games plus playoffs for top teams.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">📅</div>
+      <h3>Schedule</h3>
+      <p>Games played on weekends. Season runs Fall 2026. Exact dates confirmed after registration closes.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">🎽</div>
+      <h3>Registration</h3>
+      <p>Register as a full team or as a free agent — we'll place individuals onto teams that need players.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">🏆</div>
+      <h3>Prizes</h3>
+      <p>Championship trophies, medals, and bragging rights for the top finishers. More details coming soon.</p>
+    </div>
+  </div>
+</section>
+
+<section id="schedule" class="schedule-section">
+  <div class="section-label">Schedule</div>
+  <h2>Upcoming games</h2>
+  <p class="section-sub">Season schedule will be finalized after registration. Below is an example of how match weeks will look.</p>
+  <table class="schedule-table">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Match</th>
+        <th>Time</th>
+        <th>Field</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Sep 6, 2026</td>
+        <td>Thunder FC vs. Valley United</td>
+        <td>10:00 AM</td>
+        <td>Field A</td>
+        <td><span class="badge badge-amber">Upcoming</span></td>
+      </tr>
+      <tr>
+        <td>Sep 6, 2026</td>
+        <td>Riverside Rovers vs. North Stars</td>
+        <td>12:00 PM</td>
+        <td>Field B</td>
+        <td><span class="badge badge-amber">Upcoming</span></td>
+      </tr>
+      <tr>
+        <td>Sep 7, 2026</td>
+        <td>Westside FC vs. City Athletic</td>
+        <td>9:00 AM</td>
+        <td>Field A</td>
+        <td><span class="badge badge-amber">Upcoming</span></td>
+      </tr>
+      <tr>
+        <td>TBD</td>
+        <td>Full schedule after registration</td>
+        <td>—</td>
+        <td>—</td>
+        <td><span class="badge badge-gray">TBD</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="standings">
+  <div class="section-label">Standings</div>
+  <h2>Leaderboard</h2>
+  <p class="section-sub">Standings will be updated weekly once the season begins. Placeholder rankings shown below.</p>
+  <div class="standings-grid">
+    <div class="standings-card">
+      <h3>Division A</h3>
+      <div class="team-row"><span class="team-rank gold">1</span><span class="team-name">Thunder FC</span><span class="team-pts">—</span></div>
+      <div class="team-row"><span class="team-rank">2</span><span class="team-name">Valley United</span><span class="team-pts">—</span></div>
+      <div class="team-row"><span class="team-rank">3</span><span class="team-name">Riverside Rovers</span><span class="team-pts">—</span></div>
+      <div class="team-row"><span class="team-rank">4</span><span class="team-name">North Stars</span><span class="team-pts">—</span></div>
+    </div>
+    <div class="standings-card">
+      <h3>Division B</h3>
+      <div class="team-row"><span class="team-rank gold">1</span><span class="team-name">Westside FC</span><span class="team-pts">—</span></div>
+      <div class="team-row"><span class="team-rank">2</span><span class="team-name">City Athletic</span><span class="team-pts">—</span></div>
+      <div class="team-row"><span class="team-rank">3</span><span class="team-name">Open spot</span><span class="team-pts">—</span></div>
+      <div class="team-row"><span class="team-rank">4</span><span class="team-name">Open spot</span><span class="team-pts">—</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="about-section">
+  <div class="about-grid">
+    <div>
+      <div class="section-label">About & Contact</div>
+      <h2>Built by players,<br>for players.</h2>
+      <p class="section-sub">Next Play League was started to give local soccer lovers a real competitive outlet — no politics, no red tape, just great football.</p>
+      <div class="about-values">
+        <div class="value-item"><div class="value-dot"></div><p>Open to all skill levels — beginner through advanced</p></div>
+        <div class="value-item"><div class="value-dot"></div><p>Community-first culture with fair officiating</p></div>
+        <div class="value-item"><div class="value-dot"></div><p>Affordable registration with no hidden fees</p></div>
+        <div class="value-item"><div class="value-dot"></div><p>Hanover, NH area — exact location TBA</p></div>
+      </div>
+    </div>
+    <div class="about-card">
+      <h3>Get in touch</h3>
+      <div class="contact-item">
+        <div class="contact-label">Email</div>
+        <div class="contact-value">hello@nextplayleague.com</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Instagram</div>
+        <div class="contact-value">@nextplayleague</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Location</div>
+        <div class="contact-value">Hanover, NH area</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Questions?</div>
+        <div class="contact-value">Reach out any time — we typically respond within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="signup" class="signup-section">
+  <div class="section-label">Registration</div>
+  <h2>Ready to play?</h2>
+  <p class="section-sub" style="margin: 0 auto;">Sign up now and we'll reach out with next steps as the season approaches.</p>
+  <div class="signup-form">
+    <div class="form-row">
+      <input type="text" placeholder="First name">
+      <input type="text" placeholder="Last name">
+    </div>
+    <div class="form-full">
+      <input type="email" placeholder="Email address">
+      <input type="text" placeholder="Team name (or 'Free agent')">
+    </div>
+    <button class="btn-signup-full" onclick="handleSignup()">Submit Registration Interest →</button>
+    <p class="form-note">No payment required yet. We'll be in touch to confirm details and fees.</p>
+  </div>
+</section>
+
+<footer>
+  <strong>NEXT PLAY LEAGUE</strong>
+  <p style="margin-top: 0.5rem;">© 2026 Next Play League · Hanover, NH · Built with community in mind ⚽</p>
+</footer>
+
+<script>
+  function handleSignup() {
+    const inputs = document.querySelectorAll('.signup-form input');
+    let filled = true;
+    inputs.forEach(i => { if (!i.value.trim()) filled = false; });
+    if (!filled) { alert('Please fill in all fields before submitting.'); return; }
+    const first = document.querySelectorAll('.signup-form input')[0].value;
+    inputs.forEach(i => i.value = '');
+    const btn = document.querySelector('.btn-signup-full');
+    btn.textContent = `Thanks, ${first}! We'll be in touch.`;
+    btn.style.background = '#085041';
+    btn.disabled = true;
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
